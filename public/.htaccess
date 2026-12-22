@@ -1,0 +1,27 @@
+# Portale Gamification - Apache rewrite
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve file e cartelle esistenti direttamente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Altrimenti passa tutto al front controller
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Sicurezza base
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+Options -Indexes
+
+# Disabilita accesso a file sensibili (se mai presenti in public)
+<FilesMatch "(^\.|\.sqlite$|\.db$|\.env$)">
+  Require all denied
+</FilesMatch>

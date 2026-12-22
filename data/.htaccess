@@ -1,0 +1,2 @@
+# Impedisce il download diretto del database SQLite
+Require all denied
